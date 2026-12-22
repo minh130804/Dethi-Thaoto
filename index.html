@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm Logistics &amp; Vận tải Quốc tế 2026 — 3 Bộ đề 300 câu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="btn-icon" id="btn-home" title="Về trang chọn đề" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="brand" id="brand-home" role="button" tabindex="0">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                <path d="m2 17 10 5 10-5"/>
+                <path d="m2 12 10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">Logistics &amp; VTQT 2026</span>
+              <span class="brand-sub" id="topbar-subtitle">Ngân hàng 300 câu trắc nghiệm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-center" id="topbar-exam-status" hidden>
+          <div class="progress-inline">
+            <div class="progress-inline-meta">
+              <span id="progress-label">Đã làm 0/300</span>
+              <span class="timer-pill" id="timer-display" title="Thời gian làm bài">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span id="timer-text">00:00</span>
+              </span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="mode-switch" id="view-mode-switch" role="group" aria-label="Chế độ hiển thị" hidden>
+            <button class="mode-btn active" data-mode="single" title="Hiển thị từng câu hỏi">Từng câu</button>
+            <button class="mode-btn" data-mode="list" title="Hiển thị danh sách 300 câu">Danh sách</button>
+          </div>
+          <button class="btn-icon" id="btn-nav-drawer" title="Mở bảng câu hỏi" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="btn-icon" id="btn-theme" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện sáng tối">
+            <svg id="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-submit-top" hidden>Nộp bài</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main class="view view-home" id="view-home">
+      <section class="hero">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Nguồn: HD thuc hanh Logistics&amp;VTQT 2026SV.pdf
+        </div>
+        <h1>Ôn tập Trắc nghiệm<br />Logistics &amp; Vận tải Quốc tế</h1>
+        <p class="hero-desc">
+          Hệ thống gồm <strong>3 bộ đề độc lập</strong>, mỗi đề có đầy đủ <strong>300 câu hỏi</strong> được trộn ngẫu nhiên thứ tự câu và thứ tự đáp án A, B, C, D. Làm xong chấm điểm ngay theo thang <strong>300 điểm</strong> (mỗi câu đúng <strong>1 điểm</strong>) và chỉ rõ từng câu sai.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-val">3</span>
+            <span class="hero-stat-lbl">Bộ đề trộn riêng</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-val">300</span>
+            <span class="hero-stat-lbl">Câu hỏi / đề</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-val">1 đ</span>
+            <span class="hero-stat-lbl">Mỗi câu đúng</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-val" id="stat-best-overall">—</span>
+            <span class="hero-stat-lbl">Điểm cao nhất</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="exam-grid" id="exam-grid" aria-label="Danh sách 3 đề thi"></section>
+
+      <section class="info-strip">
+        <div class="info-item">
+          <div class="info-icon blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          </div>
+          <div>
+            <h3>Trộn ngẫu nhiên câu &amp; đáp án</h3>
+            <p>Cả vị trí 300 câu và vị trí A/B/C/D đều được xáo trộn độc lập giữa Đề 1, Đề 2 và Đề 3.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Chấm điểm &amp; chỉ rõ câu sai</h3>
+            <p>Tự động tính 1 điểm/câu, lọc ngay các câu sai/chưa làm kèm đối chiếu số câu gốc trong PDF.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+          </div>
+          <div>
+            <h3>Tự động lưu tiến độ</h3>
+            <p>Đáp án và đánh dấu xem lại được lưu trên trình duyệt; tải lại trang không bị mất bài.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <p>Mẹo phím tắt khi làm chế độ Từng câu: <code>A–D</code> hoặc <code>1–4</code> chọn đáp án · <code>← / →</code> chuyển câu · <code>F</code> đánh dấu xem lại</p>
+      </footer>
+    </main>
+
+    <!-- EXAM & REVIEW WORKSPACE VIEW -->
+    <div class="workspace" id="view-workspace" hidden>
+      <main class="workspace-main">
+        <!-- Review Summary Banner (visible only in review mode) -->
+        <section class="result-panel" id="result-panel" hidden>
+          <div class="result-hero">
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="score-ring-bg" cx="60" cy="60" r="52" />
+                <circle class="score-ring-fg" id="score-ring-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="score-ring-center">
+                <span class="score-big" id="res-score">0</span>
+                <span class="score-total">/ 300 điểm</span>
+              </div>
+            </div>
+
+            <div class="result-info">
+              <div class="result-kicker" id="res-exam-label">KẾT QUẢ ĐỀ 1</div>
+              <h2 class="result-grade-title" id="res-grade-title">Hoàn thành bài thi</h2>
+              <p class="result-sub" id="res-sub">
+                Quy đổi thang 10: <strong id="res-scale10">0.00</strong>/10 · Tỷ lệ đúng: <strong id="res-percent">0%</strong>
+              </p>
+
+              <div class="result-metrics">
+                <div class="metric-chip correct">
+                  <span class="metric-dot"></span>
+                  <span>Đúng: <strong id="res-correct">0</strong></span>
+                </div>
+                <div class="metric-chip wrong">
+                  <span class="metric-dot"></span>
+                  <span>Chọn sai: <strong id="res-wrong">0</strong></span>
+                </div>
+                <div class="metric-chip blank">
+                  <span class="metric-dot"></span>
+                  <span>Chưa làm: <strong id="res-blank">0</strong></span>
+                </div>
+                <div class="metric-chip time">
+                  <span>Thời gian: <strong id="res-time">00:00</strong></span>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn btn-primary" id="btn-retry-exam">Làm lại đề này</button>
+                <button class="btn btn-secondary" id="btn-next-exam">Chuyển đề khác</button>
+                <button class="btn btn-ghost" id="btn-back-home-res">Về trang chủ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-toolbar">
+            <div class="review-tabs" id="review-tabs" role="tablist">
+              <button class="tab-btn active" data-filter="incorrect" role="tab">
+                Câu sai &amp; chưa làm <span class="tab-count" id="cnt-incorrect">0</span>
+              </button>
+              <button class="tab-btn" data-filter="wrong" role="tab">
+                Chọn sai <span class="tab-count" id="cnt-wrong">0</span>
+              </button>
+              <button class="tab-btn" data-filter="blank" role="tab">
+                Chưa làm <span class="tab-count" id="cnt-blank">0</span>
+              </button>
+              <button class="tab-btn" data-filter="correct" role="tab">
+                Câu đúng <span class="tab-count" id="cnt-correct">0</span>
+              </button>
+              <button class="tab-btn" data-filter="all" role="tab">
+                Tất cả <span class="tab-count" id="cnt-all">300</span>
+              </button>
+            </div>
+            <div class="review-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="search"
+                id="review-search"
+                placeholder="Tìm nội dung hoặc số câu..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Single Question Container -->
+        <section id="single-container" hidden></section>
+
+        <!-- List / Review Questions Container -->
+        <section id="list-container" class="questions-list"></section>
+
+        <!-- Empty filter state -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">✓</div>
+          <h3 id="empty-title">Không có câu hỏi phù hợp</h3>
+          <p id="empty-desc">Bạn không có câu sai nào trong mục lọc này.</p>
+        </div>
+      </main>
+
+      <!-- Right Question Navigator -->
+      <aside class="nav-sidebar" id="nav-sidebar" aria-label="Bảng câu hỏi 1 đến 300">
+        <div class="nav-head">
+          <div>
+            <h3>Bảng câu hỏi</h3>
+            <span class="nav-sub" id="nav-summary">0 / 300 đã trả lời</span>
+          </div>
+          <button class="btn-icon nav-close" id="btn-nav-close" title="Đóng bảng">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-jump">
+          <input type="number" id="jump-input" min="1" max="300" placeholder="Nhảy tới câu (1–300)" />
+          <button class="btn btn-secondary btn-sm" id="btn-jump">Đi</button>
+        </div>
+
+        <div class="nav-filters" id="nav-filters">
+          <button class="nav-filter-btn active" data-nfilter="all">Tất cả</button>
+          <button class="nav-filter-btn" data-nfilter="unanswered" id="nf-unanswered">Chưa làm</button>
+          <button class="nav-filter-btn" data-nfilter="answered" id="nf-answered">Đã làm</button>
+          <button class="nav-filter-btn" data-nfilter="flagged" id="nf-flagged">Đánh dấu</button>
+        </div>
+
+        <div class="nav-grid" id="nav-grid"></div>
+
+        <div class="nav-legend" id="nav-legend">
+          <span class="leg"><i class="sw sw-answered"></i>Đã làm</span>
+          <span class="leg"><i class="sw sw-blank"></i>Chưa làm</span>
+          <span class="leg"><i class="sw sw-flagged"></i>Đánh dấu</span>
+        </div>
+
+        <div class="nav-foot" id="nav-foot-exam">
+          <button class="btn btn-primary btn-block" id="btn-submit-side">Nộp bài &amp; chấm điểm</button>
+          <button class="btn btn-ghost btn-sm btn-block" id="btn-reset-progress">Xóa bài làm hiện tại</button>
+        </div>
+      </aside>
+      <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-backdrop" id="modal-submit" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-submit-title">
+      <div class="modal-head">
+        <h3 id="modal-submit-title">Xác nhận nộp bài</h3>
+        <button class="btn-icon" id="modal-close" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stats">
+          <div class="mstat answered">
+            <span class="mstat-num" id="m-answered">0</span>
+            <span class="mstat-lbl">Đã trả lời</span>
+          </div>
+          <div class="mstat unanswered">
+            <span class="mstat-num" id="m-unanswered">300</span>
+            <span class="mstat-lbl">Chưa trả lời</span>
+          </div>
+          <div class="mstat flagged">
+            <span class="mstat-num" id="m-flagged">0</span>
+            <span class="mstat-lbl">Đánh dấu</span>
+          </div>
+        </div>
+        <p class="modal-warn" id="modal-warn-text"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btn-goto-unanswered" hidden>Đến câu chưa làm</button>
+        <button class="btn btn-secondary" id="btn-cancel-submit">Quay lại</button>
+        <button class="btn btn-primary" id="btn-confirm-submit">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Confirm Modal -->
+  <div class="modal-backdrop" id="modal-confirm" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+      <div class="modal-head">
+        <h3 id="modal-confirm-title">Xác nhận</h3>
+        <button class="btn-icon" id="modal-confirm-close" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-confirm-msg"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" id="btn-confirm-no">Hủy</button>
+        <button class="btn btn-danger" id="btn-confirm-yes">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="exams-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
