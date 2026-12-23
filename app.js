@@ -2,10 +2,10 @@
   "use strict";
 
   const LETTERS = ["A", "B", "C", "D"];
-  const STORE_PREFIX = "logistics_vtqt_2026_v1";
+  const STORE_PREFIX = "qlrr_tmqt_2026_v1";
   const THEME_KEY = `${STORE_PREFIX}_theme`;
   const EXAMS = window.QUIZ_EXAMS || [];
-  const META = window.QUIZ_META || { totalQuestions: 300, pointsPerQuestion: 1 };
+  const META = window.QUIZ_META || { bankTotal: 296, pointsPerQuestion: 1 };
 
   const state = {
     screen: "home", // "home" | "exam" | "review"
@@ -42,13 +42,15 @@
     btnSubmitTop: $("btn-submit-top"),
 
     viewHome: $("view-home"),
-    examGrid: $("exam-grid"),
+    examGridFull: $("exam-grid-full"),
+    examGridShort: $("exam-grid-short"),
     statBestOverall: $("stat-best-overall"),
 
     viewWorkspace: $("view-workspace"),
     resultPanel: $("result-panel"),
     scoreRingFg: $("score-ring-fg"),
     resScore: $("res-score"),
+    resScoreTotal: $("res-score-total"),
     resExamLabel: $("res-exam-label"),
     resGradeTitle: $("res-grade-title"),
     resScale10: $("res-scale10"),
@@ -254,9 +256,9 @@
     el.btnSubmitTop.hidden = !isExam;
 
     if (isHome) {
-      el.subtitle.textContent = "Ngân hàng 300 câu trắc nghiệm";
+      el.subtitle.textContent = "6 bộ đề trắc nghiệm (296 & 120 câu)";
     } else if (isExam && exam) {
-      el.subtitle.textContent = `${exam.title} · Mã ${exam.code} · 300 câu`;
+      el.subtitle.textContent = `${exam.title} · Mã ${exam.code} · ${exam.questions.length} câu`;
     } else if (isReview && exam) {
       el.subtitle.textContent = `Chấm điểm ${exam.title} · Mã ${exam.code}`;
     }
@@ -309,6 +311,61 @@
   }
 
   // ========== Home Screen ==========
+  function renderExamCard(exam, idx) {
+    const total = exam.questions.length;
+    const rec = loadRecord(exam.id);
+    const inProg = rec && rec.inProgress;
+    const last = rec && rec.lastResult;
+    const best = rec && typeof rec.bestScore === "number" ? rec.bestScore : null;
+
+    const progCount = inProg ? Object.keys(inProg.answers || {}).length : 0;
+    let statusHtml = `<div class="exam-status-box">Chưa có bài làm đã lưu. Sẵn sàng bắt đầu ${total} câu.</div>`;
+    if (inProg && progCount > 0) {
+      statusHtml = `<div class="exam-status-box in-progress"><strong>Đang làm dở:</strong> ${progCount}/${total} câu · ${formatTime(inProg.elapsedSec || 0)}</div>`;
+    } else if (last) {
+      statusHtml = `<div class="exam-status-box done"><strong>Lần gần nhất:</strong> ${last.score}/${total} điểm${best !== null && best !== last.score ? ` · Cao nhất: ${best}/${total}` : ""} (${formatDate(last.submittedAt)})</div>`;
+    }
+
+    const d = exam.answerDistribution || {};
+    const distHtml = LETTERS.map((L) => `<span class="dist-chip">${L}: ${d[L] ?? 0}</span>`).join("");
+
+    const primaryLabel = inProg && progCount > 0 ? "Tiếp tục làm bài" : "Bắt đầu làm bài";
+    const subBtns = [];
+    if (last) {
+      subBtns.push(`<button class="btn btn-secondary btn-sm" data-action="view-last" data-exam="${exam.id}">Xem lại bài cũ</button>`);
+    }
+    if (inProg && progCount > 0) {
+      subBtns.push(`<button class="btn btn-ghost btn-sm" data-action="restart" data-exam="${exam.id}">Làm lại từ đầu</button>`);
+    }
+
+    return `
+      <article class="exam-card" data-idx="${idx}">
+        <div class="exam-card-top">
+          <div class="exam-num-badge">${idx + 1}</div>
+          <span class="exam-code">Mã ${escapeHtml(exam.code)}</span>
+        </div>
+        <div>
+          <h2>${escapeHtml(exam.title)}</h2>
+          <p class="exam-desc">${escapeHtml(exam.description)}</p>
+        </div>
+        <div class="exam-meta-pills">
+          <span class="pill">${total} câu hỏi</span>
+          <span class="pill">1 điểm / câu</span>
+          <span class="pill">Tổng ${total} điểm</span>
+        </div>
+        <div class="dist-bar-wrap">
+          <span class="dist-label">Phân bố đáp án đúng sau khi trộn</span>
+          <div class="dist-chips">${distHtml}</div>
+        </div>
+        ${statusHtml}
+        <div class="exam-card-actions">
+          <button class="btn btn-primary btn-block" data-action="start" data-exam="${exam.id}">${primaryLabel}</button>
+          ${subBtns.length ? `<div class="exam-card-subactions">${subBtns.join("")}</div>` : ""}
+        </div>
+      </article>
+    `;
+  }
+
   function renderHome() {
     stopTimer();
     closeDrawer();
@@ -318,63 +375,24 @@
     el.viewWorkspace.hidden = true;
     syncTopbar();
 
-    let bestOverall = null;
-    el.examGrid.innerHTML = EXAMS.map((exam, idx) => {
+    let bestPct = null;
+    const fullCards = [];
+    const shortCards = [];
+    EXAMS.forEach((exam, idx) => {
       const rec = loadRecord(exam.id);
-      const inProg = rec && rec.inProgress;
-      const last = rec && rec.lastResult;
       const best = rec && typeof rec.bestScore === "number" ? rec.bestScore : null;
-      if (best !== null && (bestOverall === null || best > bestOverall)) bestOverall = best;
-
-      const progCount = inProg ? Object.keys(inProg.answers || {}).length : 0;
-      let statusHtml = `<div class="exam-status-box">Chưa có bài làm đã lưu. Sẵn sàng bắt đầu 300 câu.</div>`;
-      if (inProg && progCount > 0) {
-        statusHtml = `<div class="exam-status-box in-progress"><strong>Đang làm dở:</strong> ${progCount}/300 câu · ${formatTime(inProg.elapsedSec || 0)}</div>`;
-      } else if (last) {
-        statusHtml = `<div class="exam-status-box done"><strong>Lần gần nhất:</strong> ${last.score}/300 điểm${best !== null && best !== last.score ? ` · Cao nhất: ${best}/300` : ""} (${formatDate(last.submittedAt)})</div>`;
+      if (best !== null && exam.questions.length > 0) {
+        const pct = (best / exam.questions.length) * 100;
+        if (bestPct === null || pct > bestPct) bestPct = pct;
       }
+      const html = renderExamCard(exam, idx);
+      if (exam.group === "short") shortCards.push(html);
+      else fullCards.push(html);
+    });
 
-      const d = exam.answerDistribution || {};
-      const distHtml = LETTERS.map((L) => `<span class="dist-chip">${L}: ${d[L] ?? 0}</span>`).join("");
-
-      const primaryLabel = inProg && progCount > 0 ? "Tiếp tục làm bài" : "Bắt đầu làm bài";
-      const subBtns = [];
-      if (last) {
-        subBtns.push(`<button class="btn btn-secondary btn-sm" data-action="view-last" data-exam="${exam.id}">Xem lại bài cũ</button>`);
-      }
-      if (inProg && progCount > 0) {
-        subBtns.push(`<button class="btn btn-ghost btn-sm" data-action="restart" data-exam="${exam.id}">Làm lại từ đầu</button>`);
-      }
-
-      return `
-        <article class="exam-card" data-idx="${idx}">
-          <div class="exam-card-top">
-            <div class="exam-num-badge">${idx + 1}</div>
-            <span class="exam-code">Mã ${escapeHtml(exam.code)}</span>
-          </div>
-          <div>
-            <h2>${escapeHtml(exam.title)}</h2>
-            <p class="exam-desc">${escapeHtml(exam.description)}</p>
-          </div>
-          <div class="exam-meta-pills">
-            <span class="pill">300 câu hỏi</span>
-            <span class="pill">1 điểm / câu</span>
-            <span class="pill">Tổng 300 điểm</span>
-          </div>
-          <div class="dist-bar-wrap">
-            <span class="dist-label">Phân bố đáp án đúng sau khi trộn</span>
-            <div class="dist-chips">${distHtml}</div>
-          </div>
-          ${statusHtml}
-          <div class="exam-card-actions">
-            <button class="btn btn-primary btn-block" data-action="start" data-exam="${exam.id}">${primaryLabel}</button>
-            ${subBtns.length ? `<div class="exam-card-subactions">${subBtns.join("")}</div>` : ""}
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    el.statBestOverall.textContent = bestOverall !== null ? `${bestOverall}/300` : "—";
+    el.examGridFull.innerHTML = fullCards.join("");
+    el.examGridShort.innerHTML = shortCards.join("");
+    el.statBestOverall.textContent = bestPct !== null ? `${bestPct.toFixed(1)}%` : "—";
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -411,6 +429,8 @@
     el.resultPanel.hidden = true;
     el.emptyState.hidden = true;
     el.navFootExam.hidden = false;
+    el.jumpInput.max = String(exam.questions.length);
+    el.jumpInput.placeholder = `Nhảy tới câu (1–${exam.questions.length})`;
 
     syncTopbar();
     renderNavFiltersAndLegend();
@@ -579,6 +599,8 @@
   // ========== Answer & Flag Updates ==========
   function selectOption(qIdx, optIdx) {
     if (state.screen !== "exam") return;
+    const exam = getExam();
+    if (!exam || !exam.questions[qIdx] || optIdx < 0 || optIdx >= exam.questions[qIdx].options.length) return;
     if (state.answers[qIdx] === optIdx) {
       delete state.answers[qIdx];
     } else {
@@ -768,7 +790,7 @@
       el.btnGotoUnanswered.hidden = false;
     } else {
       el.modalWarnText.className = "modal-warn ok";
-      el.modalWarnText.textContent = "Bạn đã trả lời đầy đủ tất cả 300 câu hỏi. Sẵn sàng nộp bài để xem điểm!";
+      el.modalWarnText.textContent = `Bạn đã trả lời đầy đủ tất cả ${total} câu hỏi. Sẵn sàng nộp bài để xem điểm!`;
       el.btnGotoUnanswered.hidden = true;
     }
     el.modalSubmit.hidden = false;
@@ -804,7 +826,7 @@
     });
 
     enterReviewScreen(resultRecord);
-    showToast(`Đã chấm bài: ${stats.score}/300 điểm`);
+    showToast(`Đã chấm bài: ${stats.score}/${stats.total} điểm`);
   }
 
   function enterReviewScreen(resultRecord) {
@@ -830,6 +852,8 @@
     el.singleContainer.hidden = true;
     el.listContainer.hidden = false;
     el.navFootExam.hidden = true;
+    el.jumpInput.max = String(exam.questions.length);
+    el.jumpInput.placeholder = `Nhảy tới câu (1–${exam.questions.length})`;
 
     syncTopbar();
     renderNavFiltersAndLegend();
@@ -838,6 +862,7 @@
     // Populate result hero
     el.resExamLabel.textContent = `KẾT QUẢ ${exam.title.toUpperCase()} · MÃ ${exam.code}`;
     el.resScore.textContent = stats.score;
+    el.resScoreTotal.textContent = `/ ${stats.total} điểm`;
     el.resScale10.textContent = stats.scale10.toFixed(2);
     el.resPercent.textContent = `${stats.percent.toFixed(1)}%`;
     el.resCorrect.textContent = stats.correct;
@@ -916,8 +941,9 @@
       el.listContainer.innerHTML = "";
       el.emptyState.hidden = false;
       if (state.reviewFilter === "incorrect" && !query) {
+        const total = exam.questions.length;
         el.emptyTitle.textContent = "Tuyệt vời! Bạn không sai câu nào!";
-        el.emptyDesc.textContent = "Đạt điểm tuyệt đối 300/300. Chuyển sang tab “Tất cả” để xem lại.";
+        el.emptyDesc.textContent = `Đạt điểm tuyệt đối ${total}/${total}. Chuyển sang tab “Tất cả” để xem lại.`;
       } else {
         el.emptyTitle.textContent = "Không có câu hỏi phù hợp";
         el.emptyDesc.textContent = "Hãy thử đổi bộ lọc hoặc từ khóa tìm kiếm.";
@@ -945,8 +971,8 @@
       if (e.key === "Enter" || e.key === " ") goHome();
     });
 
-    // Home exam grid buttons
-    el.examGrid.addEventListener("click", (e) => {
+    // Home exam grid buttons (delegated on both full and short grids)
+    const onExamGridClick = (e) => {
       const btn = e.target.closest("[data-action]");
       if (!btn) return;
       const action = btn.dataset.action;
@@ -967,7 +993,9 @@
           enterReviewScreen(rec.lastResult);
         }
       }
-    });
+    };
+    el.examGridFull.addEventListener("click", onExamGridClick);
+    el.examGridShort.addEventListener("click", onExamGridClick);
 
     // View mode switch
     el.viewModeSwitch.addEventListener("click", (e) => {
@@ -1026,9 +1054,11 @@
     });
 
     const handleJump = () => {
+      const exam = getExam();
+      const maxQ = exam ? exam.questions.length : 1;
       const val = parseInt(el.jumpInput.value, 10);
-      if (Number.isNaN(val) || val < 1 || val > 300) {
-        showToast("Nhập số câu từ 1 đến 300");
+      if (Number.isNaN(val) || val < 1 || val > maxQ) {
+        showToast(`Nhập số câu từ 1 đến ${maxQ}`);
         return;
       }
       el.jumpInput.value = "";
@@ -1147,7 +1177,7 @@
   initTheme();
   bindEvents();
   if (!EXAMS.length) {
-    el.examGrid.innerHTML = `<div class="empty-state"><h3>Không tải được dữ liệu đề thi</h3><p>Kiểm tra file <code>exams-data.js</code> nằm cùng thư mục với <code>index.html</code>.</p></div>`;
+    el.examGridFull.innerHTML = `<div class="empty-state"><h3>Không tải được dữ liệu đề thi</h3><p>Kiểm tra file <code>exams-data.js</code> nằm cùng thư mục với <code>index.html</code>.</p></div>`;
     return;
   }
   renderHome();

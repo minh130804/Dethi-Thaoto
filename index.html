@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trắc nghiệm Logistics &amp; Vận tải Quốc tế 2026 — 3 Bộ đề 300 câu</title>
+  <title>Trắc nghiệm Quản lý rủi ro trong TMQT — 6 Bộ đề (296 &amp; 120 câu)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -30,8 +30,8 @@
               </svg>
             </div>
             <div class="brand-text">
-              <span class="brand-title">Logistics &amp; VTQT 2026</span>
-              <span class="brand-sub" id="topbar-subtitle">Ngân hàng 300 câu trắc nghiệm</span>
+              <span class="brand-title">Quản lý rủi ro TMQT</span>
+              <span class="brand-sub" id="topbar-subtitle">6 bộ đề trắc nghiệm (296 &amp; 120 câu)</span>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@
         <div class="topbar-center" id="topbar-exam-status" hidden>
           <div class="progress-inline">
             <div class="progress-inline-meta">
-              <span id="progress-label">Đã làm 0/300</span>
+              <span id="progress-label">Đã làm 0/0</span>
               <span class="timer-pill" id="timer-display" title="Thời gian làm bài">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 <span id="timer-text">00:00</span>
@@ -54,7 +54,7 @@
         <div class="topbar-right">
           <div class="mode-switch" id="view-mode-switch" role="group" aria-label="Chế độ hiển thị" hidden>
             <button class="mode-btn active" data-mode="single" title="Hiển thị từng câu hỏi">Từng câu</button>
-            <button class="mode-btn" data-mode="list" title="Hiển thị danh sách 300 câu">Danh sách</button>
+            <button class="mode-btn" data-mode="list" title="Hiển thị toàn bộ danh sách câu hỏi">Danh sách</button>
           </div>
           <button class="btn-icon" id="btn-nav-drawer" title="Mở bảng câu hỏi" hidden>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -73,21 +73,29 @@
       <section class="hero">
         <div class="hero-badge">
           <span class="dot"></span>
-          Nguồn: HD thuc hanh Logistics&amp;VTQT 2026SV.pdf
+          Nguồn: ÔN TẬP_MÔN QUẢN LÝ RỦI RO TRONG TMQT_SINH VIÊN - V1.pdf
         </div>
-        <h1>Ôn tập Trắc nghiệm<br />Logistics &amp; Vận tải Quốc tế</h1>
+        <h1>Ôn tập Trắc nghiệm<br />Quản lý rủi ro trong TMQT</h1>
         <p class="hero-desc">
-          Hệ thống gồm <strong>3 bộ đề độc lập</strong>, mỗi đề có đầy đủ <strong>300 câu hỏi</strong> được trộn ngẫu nhiên thứ tự câu và thứ tự đáp án A, B, C, D. Làm xong chấm điểm ngay theo thang <strong>300 điểm</strong> (mỗi câu đúng <strong>1 điểm</strong>) và chỉ rõ từng câu sai.
+          Hệ thống gồm <strong>6 bộ đề độc lập</strong>: <strong>3 đề đầu đầy đủ (296 câu)</strong> và <strong>3 đề sau rút gọn (120 câu)</strong>, trộn ngẫu nhiên thứ tự câu và thứ tự đáp án A, B, C, D. Làm xong chấm điểm ngay theo thang <strong>1 điểm / câu đúng</strong> và chỉ rõ từng câu sai.
         </p>
+        <div class="hero-note">
+          Lưu ý dữ liệu gốc: PDF và bảng đáp án đính kèm khuyết 4 câu đánh dấu <code>XXXX</code> (<strong>#92, #149, #178, #179</strong>), vì vậy bộ đề đầy đủ sử dụng chính xác <strong>296 câu chính thức</strong> có đáp án.
+        </div>
         <div class="hero-stats">
           <div class="hero-stat">
-            <span class="hero-stat-val">3</span>
+            <span class="hero-stat-val">6</span>
             <span class="hero-stat-lbl">Bộ đề trộn riêng</span>
           </div>
           <div class="hero-stat-sep"></div>
           <div class="hero-stat">
-            <span class="hero-stat-val">300</span>
-            <span class="hero-stat-lbl">Câu hỏi / đề</span>
+            <span class="hero-stat-val">296</span>
+            <span class="hero-stat-lbl">Câu / Đề 1–3</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-val">120</span>
+            <span class="hero-stat-lbl">Câu / Đề 4–6</span>
           </div>
           <div class="hero-stat-sep"></div>
           <div class="hero-stat">
@@ -97,12 +105,26 @@
           <div class="hero-stat-sep"></div>
           <div class="hero-stat">
             <span class="hero-stat-val" id="stat-best-overall">—</span>
-            <span class="hero-stat-lbl">Điểm cao nhất</span>
+            <span class="hero-stat-lbl">Tỷ lệ cao nhất</span>
           </div>
         </div>
       </section>
 
-      <section class="exam-grid" id="exam-grid" aria-label="Danh sách 3 đề thi"></section>
+      <section class="exam-section">
+        <div class="exam-section-head">
+          <h2>Bộ đề đầy đủ · Đề 1 – Đề 3</h2>
+          <span class="section-pill">296 câu / đề · Tổng 296 điểm</span>
+        </div>
+        <div class="exam-grid" id="exam-grid-full" aria-label="3 đề đầy đủ 296 câu"></div>
+      </section>
+
+      <section class="exam-section">
+        <div class="exam-section-head">
+          <h2>Bộ đề rút gọn · Đề 4 – Đề 6</h2>
+          <span class="section-pill teal">120 câu / đề · Tổng 120 điểm</span>
+        </div>
+        <div class="exam-grid" id="exam-grid-short" aria-label="3 đề rút gọn 120 câu"></div>
+      </section>
 
       <section class="info-strip">
         <div class="info-item">
@@ -111,7 +133,7 @@
           </div>
           <div>
             <h3>Trộn ngẫu nhiên câu &amp; đáp án</h3>
-            <p>Cả vị trí 300 câu và vị trí A/B/C/D đều được xáo trộn độc lập giữa Đề 1, Đề 2 và Đề 3.</p>
+            <p>Cả vị trí câu hỏi và thứ tự A/B/C/D đều được xáo trộn độc lập giữa cả 6 đề (riêng câu #9 giữ nguyên do có phương án “Cả A và B đều đúng”).</p>
           </div>
         </div>
         <div class="info-item">
@@ -152,7 +174,7 @@
               </svg>
               <div class="score-ring-center">
                 <span class="score-big" id="res-score">0</span>
-                <span class="score-total">/ 300 điểm</span>
+                <span class="score-total" id="res-score-total">/ 0 điểm</span>
               </div>
             </div>
 
@@ -204,7 +226,7 @@
                 Câu đúng <span class="tab-count" id="cnt-correct">0</span>
               </button>
               <button class="tab-btn" data-filter="all" role="tab">
-                Tất cả <span class="tab-count" id="cnt-all">300</span>
+                Tất cả <span class="tab-count" id="cnt-all">0</span>
               </button>
             </div>
             <div class="review-search-wrap">
@@ -234,11 +256,11 @@
       </main>
 
       <!-- Right Question Navigator -->
-      <aside class="nav-sidebar" id="nav-sidebar" aria-label="Bảng câu hỏi 1 đến 300">
+      <aside class="nav-sidebar" id="nav-sidebar" aria-label="Bảng câu hỏi">
         <div class="nav-head">
           <div>
             <h3>Bảng câu hỏi</h3>
-            <span class="nav-sub" id="nav-summary">0 / 300 đã trả lời</span>
+            <span class="nav-sub" id="nav-summary">0 / 0 đã trả lời</span>
           </div>
           <button class="btn-icon nav-close" id="btn-nav-close" title="Đóng bảng">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -246,7 +268,7 @@
         </div>
 
         <div class="nav-jump">
-          <input type="number" id="jump-input" min="1" max="300" placeholder="Nhảy tới câu (1–300)" />
+          <input type="number" id="jump-input" min="1" max="296" placeholder="Nhảy tới câu (1–296)" />
           <button class="btn btn-secondary btn-sm" id="btn-jump">Đi</button>
         </div>
 
@@ -290,7 +312,7 @@
             <span class="mstat-lbl">Đã trả lời</span>
           </div>
           <div class="mstat unanswered">
-            <span class="mstat-num" id="m-unanswered">300</span>
+            <span class="mstat-num" id="m-unanswered">0</span>
             <span class="mstat-lbl">Chưa trả lời</span>
           </div>
           <div class="mstat flagged">
